@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Intelli Quiz 2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        
+        <!-- Theme Toggle (Fixed) -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">Intelli Quiz 2.0</h1>
+            <font color="gray"><h6> We are here again</h6></font>
+            <p class="app-subtitle">Test your knowledge</p>
+        </header>
+
+        <!-- Screen 1: Subject Selection -->
+        <section class="screen active" id="subjectScreen">
+            <div class="screen-content">
+                <h2 class="screen-title">Choose a Subject</h2>
+                <div class="cards-grid">
+                    <button class="subject-card" data-subject="maths">
+                        <div class="card-icon">🔢</div>
+                        <h3>Mathematics</h3>
+                        <p>Numbers, equations & logic</p>
+                    </button>
+                    <button class="subject-card" data-subject="science">
+                        <div class="card-icon">🔬</div>
+                        <h3>Science</h3>
+                        <p>Physics, chemistry & biology</p>
+                    </button>
+                    <button class="subject-card" data-subject="gk">
+                        <div class="card-icon">🌍</div>
+                        <h3>General Knowledge</h3>
+                        <p>History, geography & more</p>
+                    </button>
+                </div>
+                <p class="made-by">made by PixelPro</p>
+            </div>
+        </section>
+
+        <!-- Screen 2: Difficulty Selection -->
+        <section class="screen" id="difficultyScreen">
+            <div class="screen-content">
+                <button class="back-btn" id="backToSubject">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                    Back
+                </button>
+                <h2 class="screen-title">Select Difficulty</h2>
+                <p class="screen-subtitle" id="selectedSubject">Mathematics</p>
+                <div class="difficulty-options">
+                    <button class="difficulty-btn easy" data-difficulty="easy">
+                        <span class="difficulty-label">Easy</span>
+                        <span class="difficulty-desc">Beginner friendly</span>
+                    </button>
+                    <button class="difficulty-btn medium" data-difficulty="medium">
+                        <span class="difficulty-label">Medium</span>
+                        <span class="difficulty-desc">Some challenge</span>
+                    </button>
+                    <button class="difficulty-btn hard" data-difficulty="hard">
+                        <span class="difficulty-label">Hard</span>
+                        <span class="difficulty-desc">Expert level</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: Quiz -->
+        <section class="screen" id="quizScreen">
+            <!-- Progress Header -->
+            <div class="quiz-header">
+                <button class="icon-btn" id="quitQuiz" aria-label="Quit quiz">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">1/10</span>
+                </div>
+                <div class="timer" id="timer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12,6 12,12 16,14"></polyline>
+                    </svg>
+                    <span id="timerText">30</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card" id="questionCard">
+                <h2 class="question-text" id="questionText">Question goes here?</h2>
+                <div class="options-list" id="optionsList">
+                    <!-- Options generated by JS -->
+                </div>
+            </div>
+
+            <!-- Quiz Footer -->
+            <div class="quiz-footer">
+                <button class="nav-btn" id="prevBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                    Previous
+                </button>
+                <button class="primary-btn" id="nextBtn" disabled>
+                    Next
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9,18 15,12 9,6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 4: Results -->
+        <section class="screen" id="resultsScreen">
+            <div class="screen-content results-content">
+                <div class="result-icon" id="resultIcon">🏆</div>
+                <h2 class="result-title" id="resultTitle">Great Job!</h2>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span class="score-value" id="scoreValue">7/10</span>
+                        <span class="score-percent" id="scorePercent">70%</span>
+                    </div>
+                </div>
+
+                <p class="result-message" id="resultMessage">You did well! Keep practicing to improve.</p>
+
+                <!-- Best Score -->
+                <div class="best-score" id="bestScoreContainer">
+                    <span class="trophy">🏆</span>
+                    <span>Best Score: <strong id="bestScore">8/10</strong></span>
+                </div>
+
+                <!-- Answer Review -->
+                <div class="review-section">
+                    <h3>Review</h3>
+                    <div class="review-list" id="reviewList">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="results-actions">
+                    <button class="primary-btn" id="restartBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23,4 23,10 17,10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        Try Again
+                    </button>
+                    <button class="secondary-btn" id="shareBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        Share Result
+                    </button>
+                    <button class="text-btn" id="homeBtn">Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>2026 @copyrights reserved</p>
+        </footer>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
